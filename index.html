@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мастера Казани — Мастер-классы и впечатления</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Nunito', sans-serif; 
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            background-attachment: fixed;
+            margin: 0; 
+            padding: 0; 
+            color: #2c3e50; 
+        }
+        header { 
+            background-color: rgba(255, 255, 255, 0.95); 
+            padding: 16px; 
+            text-align: center; 
+            font-size: 22px; 
+            font-weight: 800; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+            backdrop-filter: blur(5px);
+        }
+        .container { 
+            padding: 20px 16px; 
+            max-width: 500px; 
+            margin: 0 auto; 
+        }
+        .card { 
+            background: #fff; 
+            border-radius: 20px; 
+            margin-bottom: 24px; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08); 
+            overflow: hidden;
+            transition: transform 0.2s;
+            position: relative;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+        }
+        .card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+        .card-content {
+            padding: 20px;
+        }
+        .author { 
+            display: flex; 
+            align-items: center; 
+            margin-bottom: 12px; 
+            font-size: 14px; 
+            color: #7f8c8d; 
+            font-weight: 600;
+        }
+        .author img { 
+            width: 36px; 
+            height: 36px; 
+            border-radius: 50%; 
+            margin-right: 10px; 
+            object-fit: cover;
+        }
+        .rating { 
+            margin-left: auto; 
+            color: #f1c40f; 
+            font-weight: bold;
+            font-size: 15px;
+        }
+        .title { 
+            font-size: 20px; 
+            font-weight: 800; 
+            margin: 0 0 10px 0; 
+            color: #2c3e50;
+        }
+        .desc { 
+            font-size: 15px; 
+            color: #555; 
+            margin-bottom: 20px; 
+            line-height: 1.5; 
+        }
+        .bottom-row { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-top: 1px solid #eee;
+            padding-top: 16px;
+        }
+        .price { 
+            font-size: 18px; 
+            font-weight: 800; 
+            color: #2c3e50; 
+        }
+        .price.free { 
+            color: #e74c3c; 
+            font-size: 20px; 
+            text-transform: uppercase;
+        }
+        button { 
+            background-color: #2c3e50; 
+            color: #fff; 
+            border: none; 
+            padding: 12px 24px; 
+            border-radius: 12px; 
+            font-size: 15px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            transition: 0.2s; 
+        }
+        button:hover {
+            background-color: #1a252f;
+        }
+        button:active { 
+            transform: scale(0.95); 
+        }
+
+        /* --- Стили для заблокированной карточки (Пранк) --- */
+        .locked-card {
+            opacity: 0.8;
+            background-color: #fafafa;
+        }
+        .locked-card .card-img {
+            filter: grayscale(70%) opacity(80%);
+        }
+        .locked-badge {
+            color: #e74c3c;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: inline-block;
+            background: rgba(231, 76, 60, 0.1);
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+        .btn-prank { 
+            background-color: #bdc3c7; /* Серая кнопка */
+            color: #fff;
+            pointer-events: none; /* Делает кнопку некликабельной */
+        }
+    </style>
+</head>
+<body>
+<header style="background: #fff; padding: 12px 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; display: grid; grid-template-columns: 1fr 2fr 1fr; align-items: center; text-align: center;">
+    
+    <div style="text-align: left;">
+        <select style="border: none; background: #f4f4f4; padding: 5px; border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer;">
+            <option>Казань</option>
+            <option>Москва</option>
+            <option>СПб</option>
+        </select>
+    </div> ✨ Мастера России ✨
+
+    
+    <div style="text-align: right; display: flex; justify-content: flex-end; gap: 4px;">
+        <a href="https://music.yandex.ru/album/7867120/track/54526157?utm_source=web&utm_medium=copy_link" target="_blank" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #ddd; background: #cfdbe7; font-size: 16px; cursor: pointer;">Вход</a>
+        <a href="https://music.yandex.ru/album/29865288/track/122959259?utm_source=web&utm_medium=copy_link" target="_blank" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #ddd; background: #cfdbe7; font-size: 15px; cursor: pointer;">Регистрация</a>
+    </div>
+</header>
+
+    <div class="container">
+        
+        <div class="card">
+            <img class="card-img" src="https://avatars.mds.yandex.net/get-mpic/5235101/2a0000018deb2988cde57b6fa37a23f3e234/orig" alt="Гончарный круг">
+            <div class="card-content">
+                <div class="author">
+                    <img src="https://i.pinimg.com/originals/aa/33/74/aa3374405c8d93a5a0d314aa7fd08b45.jpg?nii=t" alt="avatar">
+                    <span>Михаил • 89 отзывов</span>
+                    <span class="rating">⭐ 5.0</span>
+                </div>
+                <h2 class="title">Эстетика глины: кружка своими руками на гончарном круге</h2>
+                <p class="desc">Медитативный мастер-класс в уютной студии. Создадим идеальную кружку для утреннего кофе и покроем её глазурью.</p>
+                <p class="desc">Свободных мест: 5</p>
+                <div class="bottom-row">
+                    <span class="price">2 500 ₽</span>
+                    <button onclick="alert('Перенаправление на шлюз оплаты SberPay... \n\nК оплате: 2 500 руб.')">Записаться</button>
+               
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img class="card-img" src="https://i.pinimg.com/originals/fd/cf/d8/fdcfd8f3bb03a8d4bca44a6e3445cd3e.png?nii=t" alt="Холст">
+            <div class="card-content">
+                <div class="author">
+                    <img src="https://i01.fotocdn.net/s219/d452b588a5010e6c/user_m/3028502247.jpg" alt="avatar">
+                    <span>София • 12 отзывов</span>
+                    <span class="rating">⭐ 4.85</span>
+                </div>
+                <h2 class="title">Абстрактная интерьерная живопись акрилом</h2>
+                <p class="desc">Выплесните эмоции на холст! Даже если вы никогда не держали кисть в руках, вы уйдете с готовой картиной для дома.</p>
+                <p class="desc">Свободных мест: 7</p>
+                <div class="bottom-row">
+                    <span class="price">1 800 ₽</span>
+                    <button onclick="alert('Перенаправление на шлюз оплаты SberPay... \n\nК оплате: 1 800 руб.')">Записаться</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card locked-card">
+            <img class="card-img" src="https://i.pinimg.com/originals/96/c6/64/96c6640fcd02049f7ddd2897fc87960e.jpg?nii=t" alt="Скрипка">
+            <div class="card-content">
+                <div class="author">
+                    <img src="https://i.pinimg.com/736x/1b/a6/59/1ba6598f29d2209127d01ffbf329a41e.jpg" alt="avatar">
+                    <span>Татьяна • 34 отзыва</span>
+                    <span class="rating">⭐ 4.97</span>
+                </div>
+                <div class="locked-badge">Запись закрыта </div>
+                <h2 class="title">Мастер-класс по игре на скрипке для начинающих</h2>
+                <p class="desc">Основы музыкальности и знакомство с инструментом. Научиться играть на скрипке — словно открыть душу самому себе.</p>
+                <p class="desc">Свободных мест: 0</p>
+                <div class="bottom-row">
+                    <span class="price free">Бесплатно</span>
+                    <button class="btn-prank">Записаться</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img class="card-img" src="https://avatars.mds.yandex.net/i?id=50986d046ad8ec7245526d759c611571_l-4551895-images-thumbs&n=13" alt="Украшения">
+            <div class="card-content">
+                <div class="author">
+                    <img src="https://img.magnific.com/premium-photo/senior-elegant-stylish-fashionable-woman-coat-outdoor-autumn-park-old-age-seasons-fall_429051-539.jpg?semt=ais_hybrid" alt="avatar">
+                    <span>Алла • Новая мастерская</span>
+                    <span class="rating">⭐ 4.9</span>
+                </div>
+                <h2 class="title">Сборка украшений из натуральных камней и жемчуга</h2>
+                <p class="desc">Соберем свой уникальный чокер, серьги или браслет под бокал игристого. Все материалы предоставляются.</p>
+                 <p class="desc">Свободных мест: 2</p>
+                <div class="bottom-row">
+                    <span class="price">1 500 ₽</span>
+                    <button onclick="alert('Перенаправление на шлюз оплаты SberPay... \n\nК оплате: 1 500 руб.')">Записаться</button>
+                </div>
+            </div>
+        </div>
+<div class="card locked-card">
+            <img class="card-img" src="https://tairtd.ru/upload/medialibrary/calligraphy/calligraphy_12.jpg" alt="Скрипка">
+            <div class="card-content">
+                <div class="author">
+                    <img src="https://img.freepik.com/free-photo/front-view-old-man-with-strong-ethnic-features_23-2150607311.jpg?semt=ais_hybrid&w=740&q=80" alt="avatar">
+                    <span>Тайлунг • 16 отзывов</span>
+                    <span class="rating">⭐ 4.84</span>
+                </div>
+                <div class="locked-badge">Запись закрыта </div>
+                <h2 class="title">Мастер-класс по китайской каллиграфии</h2>
+                <p class="desc"> Красиво пишущий- красиво думает, так гласит народная китайская мудрость</p>
+                <p class="desc">Свободных мест: 0</p>
+                <div class="bottom-row">
+                    <span class="price free">Бесплатно</span>
+                    <button class="btn-prank">Записаться</button>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <img class="card-img" src="https://i.pinimg.com/originals/23/e6/6d/23e66d490383247088f31b08ed91719d.png" alt="Паста">
+            <div class="card-content">
+                <div class="author">
+                    <img src="https://img.magnific.com/premium-photo/man-white-tshirt-with-laptop-stands-nature-looks-into-distance-man-rests-nature-from-work_173815-49447.jpg?semt=ais_hybrid&w=740" alt="avatar">
+                    <span>Матвей • 210 отзывов</span>
+                    <span class="rating">⭐ 5.0</span>
+                </div>
+                <h2 class="title">Ужин по-итальянски: готовим домашнюю пасту с нуля</h2>
+                <p class="desc">Замесим правильное тесто, раскатаем пасту и приготовим два вида соуса: классический песто и сливочный трюфель.</p>
+                 <p class="desc">Свободных мест: 1</p>
+                <div class="bottom-row">
+                    <span class="price">2 000 ₽</span>
+                    <button onclick="alert('Перенаправление на шлюз оплаты SberPay... \n\nК оплате: 2 000 руб.')">Записаться</button>
+                </div>
+            </div>
+        </div>
+        </div>
+         <div style="text-align: center;">
+                 <button onclick="alert('На данный момент нет доступных классов')">Ещё</button>
+                 
+
+    </div>
+<footer style="background: #1a1a1a; color: #fff; padding: 30px; margin-top: 40px; text-align: center;">
+    <div style="margin-bottom: 20px;">
+        <p><b>Сервис</b></p>
+        <a href="https://music.yandex.ru/album/37787848/track/139165323?utm_source=web&utm_medium=copy_link" target="_blank" style="color:#888; text-decoration:none; display:block; padding:5px;">О нас</a>
+        <a href="https://kazan.hh.ru/search/vacancy" target="_blank" style="color:#888; text-decoration:none; display:block; padding:5px;">Вакансии</a>
+        <a href="https://music.yandex.ru/album/40769347/track/148451726?utm_source=web&utm_medium=copy_link" target="_blank" style="color:#888; text-decoration:none; display:block; padding:5px;">Партнерам</a>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+        <p><b>Поддержка</b></p>
+        <a href="https://music.yandex.ru/album/39232846/track/145254306?utm_source=web&utm_medium=copy_link" target="_blank" style="color:#888; text-decoration:none; display:block; padding:5px;">FAQ</a>
+        <a href="https://music.yandex.ru/album/9684249/track/61843244?utm_source=web&utm_medium=copy_link" target="_blank" style="color:#888; text-decoration:none; display:block; padding:5px;">Контакты</a>
+        <a href="https://music.yandex.ru/album/35690069/track/135521831?utm_source=web&utm_medium=copy_link" target="_blank" style="color:#888; text-decoration:none; display:block; padding:5px;">Политика</a>
+    </div>
+
+    <div style="border-top: 1px solid #333; padding-top: 20px; font-size: 10px; color: #555;">
+        © 2026 Мастера России.
+    </div>
+</footer>
+</body>
+</html>
